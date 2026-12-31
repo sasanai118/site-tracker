@@ -3,13 +3,14 @@
 /* Site Tracker service worker — caches the whole app shell so the
    tracker opens and works fully offline after the first load.
    Bump CACHE_VERSION whenever any app file changes. */
-const CACHE_VERSION = 'site-tracker-v4';
+const CACHE_VERSION = 'site-tracker-v5';
 
 const APP_SHELL = [
   './',
   './index.html',
   './styles.css',
   './app.js',
+  './assets/front-pad.png',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
