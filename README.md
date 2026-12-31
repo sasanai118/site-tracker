@@ -36,7 +36,7 @@ deployment, HTTPS is required — any static host with HTTPS will do
 ## How the offline install works
 
 1. **First load (online):** the page loads and the service worker registers,
-   caching every app file under a versioned cache name (`site-tracker-v1`).
+   caching every app file under a versioned cache name (`site-tracker-v2`).
 2. **Install:** Android Chrome offers an install prompt (also in Settings);
    iOS uses Share → Add to Home Screen. The manifest gives it the sage theme
    colour, standalone display and home-screen icons.
