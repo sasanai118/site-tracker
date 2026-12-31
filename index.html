@@ -37,75 +37,106 @@
     </div>
 
     <div class="map-panel">
-      <!-- Body map: front view, zones 1-8 matching the printed card.
-           Abdomen quadrants clockwise from upper patient's-right (viewer's left);
-           thighs: patient's right 5 over 6, patient's left 8 over 7. -->
-      <svg id="bodyMap" viewBox="0 0 300 470" role="group" aria-label="Body map, front view, eight zones">
-        <!-- body outline -->
-        <path class="body-outline" d="M 84 36
-          C 120 22, 180 22, 216 36
-          C 210 90, 200 120, 197 168
-          C 196 196, 202 210, 204 232
-          C 206 300, 200 370, 197 434
-          L 169 434
-          C 166 370, 160 316, 152 272
-          C 151 267, 149 267, 148 272
-          C 140 316, 134 370, 131 434
-          L 103 434
-          C 100 370, 94 300, 96 232
-          C 98 210, 104 196, 103 168
-          C 100 120, 90 90, 84 36 Z"/>
-        <!-- abdomen cross + navel -->
-        <line class="body-detail" x1="100" y1="178" x2="200" y2="178"/>
-        <line class="body-detail" x1="150" y1="122" x2="150" y2="234"/>
-        <circle class="body-detail-fill" cx="150" cy="178" r="6"/>
-        <!-- side markers: patient's right on viewer's left -->
-        <text class="side-marker" x="36" y="70">R</text>
-        <text class="side-marker" x="264" y="70">L</text>
+      <!-- Body map: front view, zones 1-8, redrawn to match the approved
+           printed card (front-view-noorange-a4-mid.png): headless torso in
+           white linework on sage, abdomen circle with quadrant cross and
+           navel rings, hip-crease arcs, no R/L letters, no thigh divider.
+           Abdomen quadrants clockwise from upper patient's-right (viewer's
+           left); thighs: patient's right 5 over 6, patient's left 8 over 7.
+           The last-site marker is a plain orange disc, like the physical
+           marker on the card. -->
+      <svg id="bodyMap" viewBox="0 0 320 520" role="group" aria-label="Body map, front view, eight zones">
+        <!-- ===== artwork: white linework matching the printed card ===== -->
+        <!-- neck -->
+        <path class="body-line" d="M147,56 C147,44 146,34 142,24"/>
+        <path class="body-line" d="M173,56 C173,44 174,34 178,24"/>
+        <!-- trapezius, shoulders and outer arms -->
+        <path class="body-line" d="M148,52 C128,58 104,68 88,80 C72,92 60,108 52,132 C47,158 44,190 44,230"/>
+        <path class="body-line" d="M172,52 C192,58 216,68 232,80 C248,92 260,108 268,132 C273,158 276,190 276,230"/>
+        <!-- clavicles and centre notch -->
+        <path class="body-line" d="M160,84 C140,79 116,77 98,79 C88,80 80,83 74,87"/>
+        <path class="body-line" d="M160,84 C180,79 204,77 222,79 C232,80 240,83 246,87"/>
+        <path class="body-detail" d="M151,80 C155,87 165,87 169,80"/>
+        <!-- sternum fan and neck-base ticks -->
+        <path class="body-detail" d="M151,58 L159,80"/>
+        <path class="body-detail" d="M169,58 L161,80"/>
+        <path class="body-detail" d="M140,60 L139,76"/>
+        <path class="body-detail" d="M180,60 L181,76"/>
+        <!-- armpit peaks and inner arms -->
+        <path class="body-line" d="M100,148 L86,128"/>
+        <path class="body-line" d="M220,148 L234,128"/>
+        <path class="body-line" d="M100,148 C90,154 84,166 82,186 C80,204 80,224 81,246"/>
+        <path class="body-line" d="M220,148 C230,154 236,166 238,186 C240,204 240,224 239,246"/>
+        <!-- breast arcs and nipple ticks -->
+        <path class="body-line" d="M100,148 C105,162 116,172 132,177 C143,180 151,181 157,180"/>
+        <path class="body-line" d="M220,148 C215,162 204,172 188,177 C177,180 169,181 163,180"/>
+        <path class="body-detail" d="M126,178 L137,178"/>
+        <path class="body-detail" d="M183,178 L194,178"/>
+        <!-- torso sides: waist pinch flowing smoothly out to the legs -->
+        <path class="body-line" d="M100,148 C96,182 98,214 104,244 C109,268 111,282 107,302 C102,324 86,338 68,354 C58,392 51,432 46,470"/>
+        <path class="body-line" d="M220,148 C224,182 222,214 216,244 C211,268 209,282 213,302 C218,324 234,338 252,354 C262,392 269,432 274,470"/>
+        <!-- abdomen circle, quadrant cross and navel rings -->
+        <circle class="body-detail" cx="160" cy="278" r="80"/>
+        <line class="body-detail" x1="160" y1="190" x2="160" y2="432"/>
+        <line class="body-detail" x1="88" y1="278" x2="232" y2="278"/>
+        <circle class="body-detail" cx="160" cy="278" r="11"/>
+        <circle class="body-detail" cx="160" cy="278" r="7.5"/>
+        <circle class="navel-dot" cx="160" cy="278" r="2.8"/>
+        <!-- fine lower-abdomen diagonals and waist ticks -->
+        <path class="body-detail" d="M107,302 C120,328 136,352 148,372"/>
+        <path class="body-detail" d="M213,302 C200,328 184,352 172,372"/>
+        <path class="body-detail" d="M74,300 C82,304 88,310 92,316"/>
+        <path class="body-detail" d="M246,300 C238,304 232,310 228,316"/>
+        <!-- hip-crease arcs to the crotch -->
+        <path class="body-line" d="M68,354 C88,388 120,414 154,430"/>
+        <path class="body-line" d="M252,354 C232,388 200,414 166,430"/>
+        <!-- inner legs -->
+        <path class="body-line" d="M154,434 C153,446 153,458 153,470"/>
+        <path class="body-line" d="M166,434 C167,446 167,458 167,470"/>
 
-        <!-- zones (data-zone matches the card numbering) -->
+        <!-- ===== zones (data-zone matches the card numbering) ===== -->
         <g class="zone" data-zone="1" tabindex="0" role="button" aria-label="Zone 1, abdomen upper right">
-          <rect x="104" y="126" width="40" height="44" rx="8"/>
-          <text x="124" y="156">1</text>
-          <circle class="last-dot" cx="136" cy="134" r="6"/>
+          <path class="hit" d="M160,278 L80,278 A80,80 0 0 1 160,198 Z"/>
+          <text x="128" y="249">1</text>
+          <circle class="last-disc" cx="128" cy="240" r="34"/>
         </g>
         <g class="zone" data-zone="2" tabindex="0" role="button" aria-label="Zone 2, abdomen upper left">
-          <rect x="156" y="126" width="40" height="44" rx="8"/>
-          <text x="176" y="156">2</text>
-          <circle class="last-dot" cx="188" cy="134" r="6"/>
+          <path class="hit" d="M160,278 L160,198 A80,80 0 0 1 240,278 Z"/>
+          <text x="192" y="249">2</text>
+          <circle class="last-disc" cx="192" cy="240" r="34"/>
         </g>
         <g class="zone" data-zone="3" tabindex="0" role="button" aria-label="Zone 3, abdomen lower left">
-          <rect x="156" y="186" width="40" height="44" rx="8"/>
-          <text x="176" y="216">3</text>
-          <circle class="last-dot" cx="188" cy="194" r="6"/>
+          <path class="hit" d="M160,278 L240,278 A80,80 0 0 1 160,358 Z"/>
+          <text x="192" y="327">3</text>
+          <circle class="last-disc" cx="192" cy="318" r="34"/>
         </g>
         <g class="zone" data-zone="4" tabindex="0" role="button" aria-label="Zone 4, abdomen lower right">
-          <rect x="104" y="186" width="40" height="44" rx="8"/>
-          <text x="124" y="216">4</text>
-          <circle class="last-dot" cx="136" cy="194" r="6"/>
+          <path class="hit" d="M160,278 L160,358 A80,80 0 0 1 80,278 Z"/>
+          <text x="128" y="327">4</text>
+          <circle class="last-disc" cx="128" cy="318" r="34"/>
         </g>
         <g class="zone" data-zone="5" tabindex="0" role="button" aria-label="Zone 5, right thigh upper">
-          <rect x="103" y="246" width="40" height="50" rx="8"/>
-          <text x="123" y="279">5</text>
-          <circle class="last-dot" cx="135" cy="254" r="6"/>
+          <path class="hit" d="M68,354 C88,388 120,414 154,430 L140,424 C110,412 82,410 56,406 C58,388 62,371 68,354 Z"/>
+          <text x="74" y="391">5</text>
+          <circle class="last-disc" cx="74" cy="382" r="34"/>
         </g>
         <g class="zone" data-zone="6" tabindex="0" role="button" aria-label="Zone 6, right thigh lower">
-          <rect x="103" y="304" width="40" height="50" rx="8"/>
-          <text x="123" y="337">6</text>
-          <circle class="last-dot" cx="135" cy="312" r="6"/>
+          <path class="hit" d="M56,406 C82,410 110,412 140,424 C146,426 150,428 154,430 L153,470 L46,470 C48,448 51,427 56,406 Z"/>
+          <text x="86" y="437">6</text>
+          <circle class="last-disc" cx="86" cy="428" r="34"/>
         </g>
         <g class="zone" data-zone="7" tabindex="0" role="button" aria-label="Zone 7, left thigh lower">
-          <rect x="157" y="304" width="40" height="50" rx="8"/>
-          <text x="177" y="337">7</text>
-          <circle class="last-dot" cx="189" cy="312" r="6"/>
+          <path class="hit" d="M264,406 C238,410 210,412 180,424 C174,426 170,428 166,430 L167,470 L274,470 C272,448 269,427 264,406 Z"/>
+          <text x="234" y="437">7</text>
+          <circle class="last-disc" cx="234" cy="428" r="34"/>
         </g>
         <g class="zone" data-zone="8" tabindex="0" role="button" aria-label="Zone 8, left thigh upper">
-          <rect x="157" y="246" width="40" height="50" rx="8"/>
-          <text x="177" y="279">8</text>
-          <circle class="last-dot" cx="189" cy="254" r="6"/>
+          <path class="hit" d="M252,354 C232,388 200,414 166,430 L180,424 C210,412 238,410 264,406 C262,388 258,371 252,354 Z"/>
+          <text x="246" y="391">8</text>
+          <circle class="last-disc" cx="246" cy="382" r="34"/>
         </g>
       </svg>
-      <p class="map-hint">Tap a zone to log it. The orange dot marks your last site; the pulsing zone is next in your rotation.</p>
+      <p class="map-hint">Tap a zone to log it. The orange disc marks your last site; the pulsing zone is next in your rotation.</p>
     </div>
 
     <p class="eviction-note">Your log lives on this phone only — export a copy now and then from Settings. Your fridge card is your permanent record.</p>
