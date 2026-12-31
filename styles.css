@@ -62,49 +62,82 @@ main {
 .status-row.next { border-top: 1px solid var(--sage-line); margin-top: 6px; padding-top: 10px; }
 .status-row.next .status-value { color: var(--sage-deeper); font-size: 1.12rem; }
 
-/* ---- body map ---- */
+/* ---- body map: front-pad photo with tap zones over the numerals ---- */
 .map-panel {
   background: var(--sage);
   border-radius: var(--radius);
-  padding: 18px 10px 10px;
+  padding: 18px 14px 10px;
 }
-#bodyMap { display: block; width: 100%; max-width: 340px; margin: 0 auto; }
+.pad-map {
+  position: relative;
+  max-width: 380px;
+  margin: 0 auto;
+  line-height: 0;
+}
+.pad-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  user-select: none;
+  -webkit-user-select: none;
+}
 
-/* Body artwork: flat white linework on sage, matching the printed card */
-.body-line { fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; }
-.body-detail { fill: none; stroke: rgba(255,255,255,0.8); stroke-width: 1.8; stroke-linecap: round; }
-.navel-dot { fill: #fff; }
-
-.zone { cursor: pointer; outline: none; }
+/* Invisible tap target centred on each embossed numeral (~18% of width) */
+.zone {
+  position: absolute;
+  width: 18%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  background: none;
+  border: none;
+  border-radius: 50%;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
 .zone .hit {
-  fill: rgba(255,255,255,0.03);
-  stroke: none;
-  pointer-events: all;
-  transition: fill 0.15s ease;
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+  pointer-events: none;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
 }
-.zone text {
-  fill: #fff; font-size: 26px; font-weight: 700; text-anchor: middle;
-  font-family: Georgia, "Times New Roman", Times, serif;
-  pointer-events: none; user-select: none;
-}
-/* Last site: a plain flat orange disc, like the physical marker on the card */
-.zone .last-disc { fill: var(--orange); display: none; pointer-events: none; }
-.zone:hover .hit, .zone:focus-visible .hit { fill: rgba(255,255,255,0.20); }
-.zone:active .hit { fill: rgba(255,255,255,0.30); }
+.zone:hover .hit, .zone:focus-visible .hit { background: rgba(255,255,255,0.20); }
+.zone:active .hit { background: rgba(255,255,255,0.32); }
+.zone:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
-.zone.last .hit { fill: rgba(255,255,255,0.10); }
+/* Last site: a plain flat orange disc over the numeral, like the
+   physical marker on the card */
+.zone .last-disc {
+  position: absolute;
+  inset: 16%;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 1px 5px rgba(0,0,0,0.30);
+  display: none;
+  pointer-events: none;
+}
+.zone.last .hit { background: rgba(255,255,255,0.10); }
 .zone.last .last-disc { display: block; }
 
+/* Next in rotation: a pulsing ring/glow around the numeral */
 .zone.suggested .hit {
-  fill: rgba(255,255,255,0.16);
-  animation: pulse 1.8s ease-in-out infinite;
+  background: rgba(255,255,255,0.10);
+  animation: ring-pulse 1.8s ease-in-out infinite;
 }
-@keyframes pulse {
-  0%, 100% { fill-opacity: 0.45; }
-  50% { fill-opacity: 1; }
+@keyframes ring-pulse {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(255,255,255,0.70), 0 0 10px 3px rgba(255,255,255,0.30); }
+  50% { box-shadow: 0 0 0 4px rgba(255,255,255,1), 0 0 20px 8px rgba(255,255,255,0.60); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .zone.suggested .hit { animation: none; }
+  .zone.suggested .hit {
+    animation: none;
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.95), 0 0 14px 5px rgba(255,255,255,0.45);
+  }
 }
 
 .map-hint { color: #fff; text-align: center; font-size: 0.88rem; margin: 10px 8px 6px; line-height: 1.4; }
