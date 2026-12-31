@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Site Tracker — Injection-Site Rotation Log</title>
+<meta name="description" content="A memory aid to help you track your injection-site rotation.">
+<meta name="theme-color" content="#829276">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Site Tracker">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="app-header">
+  <h1>Site Tracker</h1>
+  <p class="tagline">Your injection-site rotation, remembered.</p>
+</header>
+
+<main>
+  <!-- ============ HOME / MAP ============ -->
+  <section id="view-home" class="view active" aria-label="Body map">
+    <div class="status-card" id="statusCard">
+      <div class="status-row">
+        <span class="status-label">Last injection</span>
+        <span class="status-value" id="lastSummary">No entries yet</span>
+      </div>
+      <div class="status-row next">
+        <span class="status-label">Next in your rotation</span>
+        <span class="status-value" id="nextSummary">Zone 1</span>
+      </div>
+    </div>
+
+    <div class="map-panel">
+      <!-- Body map: front view, zones 1-8 matching the printed card.
+           Abdomen quadrants clockwise from upper patient's-right (viewer's left);
+           thighs: patient's right 5 over 6, patient's left 8 over 7. -->
+      <svg id="bodyMap" viewBox="0 0 300 470" role="group" aria-label="Body map, front view, eight zones">
+        <!-- body outline -->
+        <path class="body-outline" d="M 84 36
+          C 120 22, 180 22, 216 36
+          C 210 90, 200 120, 197 168
+          C 196 196, 202 210, 204 232
+          C 206 300, 200 370, 197 434
+          L 169 434
+          C 166 370, 160 316, 152 272
+          C 151 267, 149 267, 148 272
+          C 140 316, 134 370, 131 434
+          L 103 434
+          C 100 370, 94 300, 96 232
+          C 98 210, 104 196, 103 168
+          C 100 120, 90 90, 84 36 Z"/>
+        <!-- abdomen cross + navel -->
+        <line class="body-detail" x1="100" y1="178" x2="200" y2="178"/>
+        <line class="body-detail" x1="150" y1="122" x2="150" y2="234"/>
+        <circle class="body-detail-fill" cx="150" cy="178" r="6"/>
+        <!-- side markers: patient's right on viewer's left -->
+        <text class="side-marker" x="36" y="70">R</text>
+        <text class="side-marker" x="264" y="70">L</text>
+
+        <!-- zones (data-zone matches the card numbering) -->
+        <g class="zone" data-zone="1" tabindex="0" role="button" aria-label="Zone 1, abdomen upper right">
+          <rect x="104" y="126" width="40" height="44" rx="8"/>
+          <text x="124" y="156">1</text>
+          <circle class="last-dot" cx="136" cy="134" r="6"/>
+        </g>
+        <g class="zone" data-zone="2" tabindex="0" role="button" aria-label="Zone 2, abdomen upper left">
+          <rect x="156" y="126" width="40" height="44" rx="8"/>
+          <text x="176" y="156">2</text>
+          <circle class="last-dot" cx="188" cy="134" r="6"/>
+        </g>
+        <g class="zone" data-zone="3" tabindex="0" role="button" aria-label="Zone 3, abdomen lower left">
+          <rect x="156" y="186" width="40" height="44" rx="8"/>
+          <text x="176" y="216">3</text>
+          <circle class="last-dot" cx="188" cy="194" r="6"/>
+        </g>
+        <g class="zone" data-zone="4" tabindex="0" role="button" aria-label="Zone 4, abdomen lower right">
+          <rect x="104" y="186" width="40" height="44" rx="8"/>
+          <text x="124" y="216">4</text>
+          <circle class="last-dot" cx="136" cy="194" r="6"/>
+        </g>
+        <g class="zone" data-zone="5" tabindex="0" role="button" aria-label="Zone 5, right thigh upper">
+          <rect x="103" y="246" width="40" height="50" rx="8"/>
+          <text x="123" y="279">5</text>
+          <circle class="last-dot" cx="135" cy="254" r="6"/>
+        </g>
+        <g class="zone" data-zone="6" tabindex="0" role="button" aria-label="Zone 6, right thigh lower">
+          <rect x="103" y="304" width="40" height="50" rx="8"/>
+          <text x="123" y="337">6</text>
+          <circle class="last-dot" cx="135" cy="312" r="6"/>
+        </g>
+        <g class="zone" data-zone="7" tabindex="0" role="button" aria-label="Zone 7, left thigh lower">
+          <rect x="157" y="304" width="40" height="50" rx="8"/>
+          <text x="177" y="337">7</text>
+          <circle class="last-dot" cx="189" cy="312" r="6"/>
+        </g>
+        <g class="zone" data-zone="8" tabindex="0" role="button" aria-label="Zone 8, left thigh upper">
+          <rect x="157" y="246" width="40" height="50" rx="8"/>
+          <text x="177" y="279">8</text>
+          <circle class="last-dot" cx="189" cy="254" r="6"/>
+        </g>
+      </svg>
+      <p class="map-hint">Tap a zone to log it. The orange dot marks your last site; the pulsing zone is next in your rotation.</p>
+    </div>
+
+    <p class="eviction-note">Your log lives on this phone only — export a copy now and then from Settings. Your fridge card is your permanent record.</p>
+  </section>
+
+  <!-- ============ HISTORY ============ -->
+  <section id="view-history" class="view" aria-label="History">
+    <div class="history-head">
+      <h2>History</h2>
+      <button id="undoLastBtn" class="btn btn-small btn-danger-outline" hidden>Undo last entry</button>
+    </div>
+    <p id="historyEmpty" class="empty-note">Nothing logged yet. Tap a zone on the map to record your first site.</p>
+    <ul id="historyList" class="history-list"></ul>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section id="view-settings" class="view" aria-label="Settings">
+    <h2>Settings</h2>
+
+    <div class="setting-block">
+      <h3>Your log</h3>
+      <p>Everything is stored on this device only. Nothing is uploaded anywhere.</p>
+      <div class="btn-row">
+        <button id="exportCsvBtn" class="btn">Export CSV</button>
+        <button id="exportJsonBtn" class="btn">Export JSON</button>
+      </div>
+    </div>
+
+    <div class="setting-block" id="installBlock" hidden>
+      <h3>Install</h3>
+      <p>Add Site Tracker to your home screen so it opens like an app and works offline.</p>
+      <button id="installBtn" class="btn">Add to Home Screen</button>
+    </div>
+
+    <div class="setting-block">
+      <h3>Erase</h3>
+      <p>Remove every logged entry from this device. This cannot be undone.</p>
+      <button id="eraseBtn" class="btn btn-danger">Erase everything</button>
+    </div>
+
+    <div class="setting-block">
+      <h3>About</h3>
+      <p>Site Tracker is the online companion to your fridge card. It keeps the
+      same eight zones in the same clockwise order, so the two never disagree.</p>
+      <p>A memory aid to help you track your injection-site rotation. Not a
+      medical device. It does not provide medical advice — follow your
+      healthcare provider's instructions.</p>
+    </div>
+  </section>
+
+  <footer class="disclaimer">
+    A memory aid to help you track your injection-site rotation. Not a medical device.
+  </footer>
+</main>
+
+<!-- ============ CONFIRM LOG SHEET ============ -->
+<div id="sheetBackdrop" class="backdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <h2 id="sheetTitle">Log Zone 1</h2>
+    <p id="sheetZoneName" class="sheet-zone-name">Abdomen — upper right</p>
+    <p id="sheetTime" class="sheet-time"></p>
+    <div class="btn-row">
+      <button id="sheetCancel" class="btn btn-ghost">Cancel</button>
+      <button id="sheetSave" class="btn btn-primary">Log it</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ GENERIC CONFIRM MODAL ============ -->
+<div id="modalBackdrop" class="backdrop" hidden>
+  <div class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="modalText">
+    <p id="modalText"></p>
+    <div class="btn-row">
+      <button id="modalCancel" class="btn btn-ghost">Cancel</button>
+      <button id="modalOk" class="btn btn-danger">Erase</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ WELCOME (first open) ============ -->
+<div id="welcomeBackdrop" class="backdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <h2 id="welcomeTitle">Welcome</h2>
+    <p>This is the online companion to your fridge card — the same eight zones,
+    in the same clockwise order. Tap the zone you used and it remembers for you.</p>
+    <p><strong>Tip:</strong> add this page to your home screen (Share&nbsp;→ Add to
+    Home Screen, or the install prompt) and it opens like an app, even with no signal.</p>
+    <p class="welcome-disclaimer">A memory aid to help you track your injection-site rotation. Not a medical device.</p>
+    <button id="welcomeStart" class="btn btn-primary btn-block">Start</button>
+  </div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div id="toast" class="toast" hidden>
+  <span id="toastText"></span>
+  <button id="toastUndo" class="toast-undo">Undo</button>
+</div>
+
+<nav class="tab-bar" aria-label="Main">
+  <button class="tab active" data-view="home">Map</button>
+  <button class="tab" data-view="history">History</button>
+  <button class="tab" data-view="settings">Settings</button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
