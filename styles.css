@@ -70,31 +70,33 @@ main {
 }
 #bodyMap { display: block; width: 100%; max-width: 340px; margin: 0 auto; }
 
-.body-outline { fill: rgba(255,255,255,0.07); stroke: #fff; stroke-width: 2.5; }
-.body-detail { stroke: rgba(255,255,255,0.65); stroke-width: 1.6; }
-.body-detail-fill { fill: none; stroke: #fff; stroke-width: 1.8; }
-.side-marker { fill: #fff; font-size: 16px; font-weight: 700; text-anchor: middle; }
+/* Body artwork: flat white linework on sage, matching the printed card */
+.body-line { fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; }
+.body-detail { fill: none; stroke: rgba(255,255,255,0.8); stroke-width: 1.8; stroke-linecap: round; }
+.navel-dot { fill: #fff; }
 
 .zone { cursor: pointer; outline: none; }
-.zone rect {
-  fill: rgba(255,255,255,0.06);
-  stroke: #fff; stroke-width: 2;
+.zone .hit {
+  fill: rgba(255,255,255,0.03);
+  stroke: none;
+  pointer-events: all;
   transition: fill 0.15s ease;
 }
 .zone text {
-  fill: #fff; font-size: 20px; font-weight: 700; text-anchor: middle;
+  fill: #fff; font-size: 26px; font-weight: 700; text-anchor: middle;
+  font-family: Georgia, "Times New Roman", Times, serif;
   pointer-events: none; user-select: none;
 }
-.zone .last-dot { fill: var(--orange); stroke: #fff; stroke-width: 1.5; display: none; }
-.zone:hover rect, .zone:focus-visible rect { fill: rgba(255,255,255,0.22); }
-.zone:active rect { fill: rgba(255,255,255,0.32); }
+/* Last site: a plain flat orange disc, like the physical marker on the card */
+.zone .last-disc { fill: var(--orange); display: none; pointer-events: none; }
+.zone:hover .hit, .zone:focus-visible .hit { fill: rgba(255,255,255,0.20); }
+.zone:active .hit { fill: rgba(255,255,255,0.30); }
 
-.zone.last rect { fill: rgba(255,255,255,0.30); }
-.zone.last .last-dot { display: block; }
+.zone.last .hit { fill: rgba(255,255,255,0.10); }
+.zone.last .last-disc { display: block; }
 
-.zone.suggested rect {
+.zone.suggested .hit {
   fill: rgba(255,255,255,0.16);
-  stroke-width: 3;
   animation: pulse 1.8s ease-in-out infinite;
 }
 @keyframes pulse {
@@ -102,7 +104,7 @@ main {
   50% { fill-opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .zone.suggested rect { animation: none; }
+  .zone.suggested .hit { animation: none; }
 }
 
 .map-hint { color: #fff; text-align: center; font-size: 0.88rem; margin: 10px 8px 6px; line-height: 1.4; }
